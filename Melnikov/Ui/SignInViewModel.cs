@@ -26,9 +26,9 @@ public sealed partial class SignInViewModel
         AppState appState,
         IServiceController serviceController,
         InannaCommands inannaCommands,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         _authenticationUiService = authenticationUiService;
         _successSignInFunc = successSignInFunc;

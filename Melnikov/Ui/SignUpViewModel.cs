@@ -17,11 +17,11 @@ public sealed partial class SignUpViewModel : ViewModelBase, INonHeader, INonNav
         IAuthenticationService authenticationService,
         IAuthenticationValidator authenticationValidator,
         InannaCommands inannaCommands,
-        ISafeExecuteWrapper safeExecuteWrapper,
+        ViewModelServices services,
         INavigator navigator,
         IServiceProvider serviceProvider
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         _authenticationService = authenticationService;
         InannaCommands = inannaCommands;
@@ -42,16 +42,13 @@ public sealed partial class SignUpViewModel : ViewModelBase, INonHeader, INonNav
             {
                 if (RepeatPassword != Password)
                 {
-                    return
-                    [
-                        new PropertyNotEqualValidationError(
-                            nameof(Password),
-                            nameof(RepeatPassword)
-                        ),
-                    ];
+                    return new ValidationError[]
+                    {
+                        new PropertyEqualValidationError(nameof(Password), nameof(RepeatPassword)),
+                    };
                 }
 
-                return [];
+                return Array.Empty<ValidationError>();
             }
         );
     }

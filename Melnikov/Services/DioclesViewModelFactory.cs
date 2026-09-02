@@ -29,7 +29,7 @@ public sealed class MelnikovViewModelFactory : IMelnikovViewModelFactory
             _serviceProvider.GetService<IAuthenticationService>(),
             _serviceProvider.GetService<IAuthenticationValidator>(),
             _serviceProvider.GetService<InannaCommands>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>(),
+            _serviceProvider.GetService<ViewModelServices>(),
             _serviceProvider.GetService<INavigator>(),
             _serviceProvider
         );
@@ -46,7 +46,7 @@ public sealed class MelnikovViewModelFactory : IMelnikovViewModelFactory
             _serviceProvider.GetService<AppState>(),
             _serviceProvider.GetService<IServiceController>(),
             _serviceProvider.GetService<InannaCommands>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 
