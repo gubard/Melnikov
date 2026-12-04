@@ -20,13 +20,13 @@ public interface IAuthenticationUiService
     ConfiguredValueTaskAwaitable LoginAsync(string token, CancellationToken ct);
     ConfiguredValueTaskAwaitable InvokeGlobalAsync(Func<ConfiguredValueTaskAwaitable> action);
 
-    ConfiguredValueTaskAwaitable<ManisGetResponse> GetAsync(
+    ConfiguredValueTaskAwaitable<Result<ManisGetResponse>> GetAsync(
         ManisGetRequest request,
         bool isSaveToken,
         CancellationToken ct
     );
 
-    ConfiguredValueTaskAwaitable<ManisPostResponse> PostAsync(
+    ConfiguredValueTaskAwaitable<Result<ManisPostResponse>> PostAsync(
         Guid idempotentId,
         ManisPostRequest request,
         CancellationToken ct
@@ -70,7 +70,7 @@ public sealed class AuthenticationUiService : IAuthenticationUiService
         return InvokeGlobalCore(action).ConfigureAwait(false);
     }
 
-    public ConfiguredValueTaskAwaitable<ManisGetResponse> GetAsync(
+    public ConfiguredValueTaskAwaitable<Result<ManisGetResponse>> GetAsync(
         ManisGetRequest request,
         bool isSaveToken,
         CancellationToken ct
@@ -79,7 +79,7 @@ public sealed class AuthenticationUiService : IAuthenticationUiService
         return GetCore(request, isSaveToken, ct).ConfigureAwait(false);
     }
 
-    public ConfiguredValueTaskAwaitable<ManisPostResponse> PostAsync(
+    public ConfiguredValueTaskAwaitable<Result<ManisPostResponse>> PostAsync(
         Guid idempotentId,
         ManisPostRequest request,
         CancellationToken ct
@@ -110,17 +110,17 @@ public sealed class AuthenticationUiService : IAuthenticationUiService
         await _objectStorage.SaveAsync(authenticationSettings, ct);
     }
 
-    private async ValueTask<ManisGetResponse> GetCore(
+    private async ValueTask<Result<ManisGetResponse>> GetCore(
         ManisGetRequest request,
         bool isRememberMe,
         CancellationToken ct
     )
     {
-        var response = await _authenticationService.GetAsync(request, ct);
+        var result = await _authenticationService.GetAsync(request, ct);
 
-        if (response.ValidationErrors.Count != 0)
+        if (!result.TryGet(out var response, out var error))
         {
-            return response;
+            return error;
         }
 
         var signIn = response.SignIns.First();

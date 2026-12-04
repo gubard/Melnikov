@@ -1,7 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Gaia.Models;
-using Gaia.Services;
 using Inanna.Helpers;
 using Inanna.Models;
 using Inanna.Services;
@@ -77,22 +76,22 @@ public sealed partial class SignUpViewModel : ViewModelBase, INonHeader, INonNav
         await WrapCommandAsync(() => SignUpCore(ct).ConfigureAwait(false), ct);
     }
 
-    private async ValueTask<IValidationErrors> SignUpCore(CancellationToken ct)
+    private async ValueTask<Result> SignUpCore(CancellationToken ct)
     {
-        var response = await _authenticationService.PostAsync(
+        var result = await _authenticationService.PostAsync(
             Guid.NewGuid(),
             CreateManisPostRequest(),
             ct
         );
 
-        if (response.ValidationErrors.Count != 0)
+        if (!result.TryGet(out _, out var error))
         {
-            return response;
+            return error;
         }
 
         await _navigator.NavigateToAsync<SignInViewModel>(_serviceProvider, ct);
 
-        return response;
+        return Result.Ok;
     }
 
     private ManisPostRequest CreateManisPostRequest()

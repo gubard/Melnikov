@@ -3,6 +3,7 @@ using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Gaia.Helpers;
+using Gaia.Models;
 using Gaia.Services;
 using Inanna.Models;
 using Inanna.Services;
@@ -64,13 +65,13 @@ public sealed partial class SignInViewModel
 
                     if (_appState.User is null)
                     {
-                        return new DefaultValidationErrors();
+                        return Result.Ok;
                     }
 
-                    var errors = await _serviceController.RefreshServicesAsync(ct);
+                    var result = await _serviceController.RefreshServicesAsync(ct);
                     await _successSignInFunc.Invoke(ct);
 
-                    return errors;
+                    return result;
                 }
                 finally
                 {
@@ -105,7 +106,7 @@ public sealed partial class SignInViewModel
         await WrapCommandAsync(() => SignInCore(ct).ConfigureAwait(false), ct);
     }
 
-    private async ValueTask<IValidationErrors> SignInCore(CancellationToken ct)
+    private async ValueTask<Result> SignInCore(CancellationToken ct)
     {
         Dispatcher.UIThread.Post(() => IsBusy = true);
 
@@ -117,9 +118,9 @@ public sealed partial class SignInViewModel
                 ct
             );
 
-            if (response.ValidationErrors.Count != 0)
+            if (response is ValidationError error)
             {
-                return response;
+                return error;
             }
 
             _appState.ResetServiceModes();
