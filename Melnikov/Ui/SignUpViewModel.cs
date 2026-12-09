@@ -30,26 +30,22 @@ public sealed partial class SignUpViewModel : ViewModelBase, INonHeader, INonNav
         SetValidation(nameof(Login), () => authenticationValidator.Validate(Login, nameof(Login)));
         SetValidation(nameof(Email), () => authenticationValidator.Validate(Email, nameof(Email)));
 
-        SetValidation(
-            nameof(Password),
-            () => authenticationValidator.Validate(Password, nameof(Password))
+        SetValidation(nameof(Password), () =>
+            authenticationValidator.Validate(Password, nameof(Password))
         );
 
-        SetValidation(
-            nameof(RepeatPassword),
-            () =>
+        SetValidation(nameof(RepeatPassword), () =>
+        {
+            if (RepeatPassword != Password)
             {
-                if (RepeatPassword != Password)
+                return new ValidationError[]
                 {
-                    return new ValidationError[]
-                    {
-                        new PropertyEqualValidationError(nameof(Password), nameof(RepeatPassword)),
-                    };
-                }
-
-                return Array.Empty<ValidationError>();
+                    new PropertyEqualValidationError(nameof(Password), nameof(RepeatPassword)),
+                };
             }
-        );
+
+            return Array.Empty<ValidationError>();
+        });
     }
 
     public InannaCommands InannaCommands { get; }

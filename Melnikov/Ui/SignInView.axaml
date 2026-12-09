@@ -1,42 +1,57 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:ui="clr-namespace:Melnikov.Ui"
-             xmlns:c="clr-namespace:Inanna.Controls;assembly=Inanna"
-             xmlns:ic="clr-namespace:Inanna.Converters;assembly=Inanna"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="Melnikov.Ui.SignInView"
-             x:DataType="ui:SignInViewModel">
-    <Border Classes="align-vertical-center card w-300"
-            Width="{Binding $parent[TopLevel].Width, Converter={x:Static ic:DoubleToPercentsConverter.Instance}, ConverterParameter=0.95}"
-            BorderBrush="{DynamicResource ExpanderHeaderBorderBrush}">
-        <c:BusyAreaControl IsBusy="{Binding IsBusy}">
-            <c:GroupBoxControl>
-                <c:GroupBoxControl.Header>
-                    <TextBlock Classes="align-center" Text="{DynamicResource Lang.WelcomeToSprava}" />
-                </c:GroupBoxControl.Header>
+﻿<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:ui="clr-namespace:Melnikov.Ui"
+  xmlns:c="clr-namespace:Inanna.Controls;assembly=Inanna"
+  xmlns:ic="clr-namespace:Inanna.Converters;assembly=Inanna"
+  mc:Ignorable="d"
+  d:DesignWidth="800"
+  d:DesignHeight="450"
+  x:Class="Melnikov.Ui.SignInView"
+  x:DataType="ui:SignInViewModel"
+>
+  <Border
+    Classes="align-vertical-center card w-300"
+    Width="{Binding $parent[TopLevel].Width, Converter={x:Static ic:DoubleToPercentsConverter.Instance}, ConverterParameter=0.95}"
+    BorderBrush="{DynamicResource ExpanderHeaderBorderBrush}"
+  >
+    <c:BusyAreaControl IsBusy="{Binding IsBusy}">
+      <c:GroupBoxControl>
+        <c:GroupBoxControl.Header>
+          <TextBlock Classes="align-center" Text="{DynamicResource Lang.WelcomeToSprava}" />
+        </c:GroupBoxControl.Header>
 
-                <StackPanel>
-                    <TextBlock Classes="field" Text="{DynamicResource Lang.LoginOrEmail}" />
-                    <TextBox x:Name="LoginOrEmailTextBox"
-                             Text="{Binding LoginOrEmail}"
-                             KeyDown="LoginOrEmailTextBoxOnKeyDown" />
-                    <TextBlock Classes="field" Text="{DynamicResource Lang.Password}" />
-                    <TextBox x:Name="PasswordTextBox" Classes="password" Text="{Binding Password}" />
-                    <CheckBox IsChecked="{Binding IsRememberMe}" Content="{DynamicResource Lang.RememberMe}" />
+        <StackPanel>
+          <TextBlock Classes="field" Text="{DynamicResource Lang.LoginOrEmail}" />
+          <TextBox
+            x:Name="LoginOrEmailTextBox"
+            Text="{Binding LoginOrEmail}"
+            KeyDown="LoginOrEmailTextBoxOnKeyDown"
+          />
+          <TextBlock Classes="field" Text="{DynamicResource Lang.Password}" />
+          <TextBox x:Name="PasswordTextBox" Classes="password" Text="{Binding Password}" />
+          <CheckBox
+            IsChecked="{Binding IsRememberMe}"
+            Content="{DynamicResource Lang.RememberMe}"
+          />
 
-                    <StackPanel Classes="horizontal align-right">
-                        <Button Command="{Binding InannaCommands.NavigateToCommand}"
-                                CommandParameter="{x:Type ui:SignUpViewModel}"
-                                Content="{DynamicResource Lang.SignUp}" />
-                        <Button x:Name="SignInButton"
-                                IsDefault="True"
-                                Command="{Binding SignInCommand}"
-                                Content="{DynamicResource Lang.SignIn}" />
-                    </StackPanel>
-                </StackPanel>
-            </c:GroupBoxControl>
-        </c:BusyAreaControl>
-    </Border>
+          <StackPanel Classes="horizontal align-right">
+            <Button
+              Command="{Binding InannaCommands.NavigateToCommand}"
+              CommandParameter="{x:Type ui:SignUpViewModel}"
+              Content="{DynamicResource Lang.SignUp}"
+            />
+            <Button
+              x:Name="SignInButton"
+              IsDefault="True"
+              Command="{Binding SignInCommand}"
+              Content="{DynamicResource Lang.SignIn}"
+            />
+          </StackPanel>
+        </StackPanel>
+      </c:GroupBoxControl>
+    </c:BusyAreaControl>
+  </Border>
 </UserControl>
